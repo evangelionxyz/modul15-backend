@@ -1,5 +1,8 @@
+import 'reflect-metadata';
+import '@nestjs/platform-express';
 import { ValidationPipe } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
+import { ExpressAdapter } from '@nestjs/platform-express';
 import helmet from 'helmet';
 import { AppModule } from './app.module';
 
@@ -10,7 +13,7 @@ async function bootstrapServer() {
     return cachedServer;
   }
 
-  const app = await NestFactory.create(AppModule);
+  const app = await NestFactory.create(AppModule, new ExpressAdapter());
   app.use(helmet());
 
   // Beberapa origin dapat dipisah koma.
