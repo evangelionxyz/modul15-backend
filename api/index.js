@@ -6,7 +6,7 @@ try {
   require('@nestjs/platform-express');
   require('class-transformer');
   require('class-validator');
-  handler = require('../dist/vercel').default;
+  handler = require('../dist/vercel.js').default;
 } catch (err) {
   loadError = err;
   console.error('Vercel load error:', err);
