@@ -6,6 +6,7 @@ try {
   require('@nestjs/platform-express');
   require('class-transformer');
   require('class-validator');
+  require('@prisma/client');
   handler = require('../dist/vercel.js').default;
 } catch (err) {
   loadError = err;

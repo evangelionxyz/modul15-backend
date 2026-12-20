@@ -10,6 +10,7 @@ exports.AppModule = void 0;
 const common_1 = require("@nestjs/common");
 const app_controller_1 = require("./app.controller");
 const auth_controller_1 = require("./auth/auth.controller");
+const db_service_1 = require("./db.service");
 const items_controller_1 = require("./items/items.controller");
 let AppModule = class AppModule {
 };
@@ -17,6 +18,7 @@ exports.AppModule = AppModule;
 exports.AppModule = AppModule = __decorate([
     (0, common_1.Module)({
         controllers: [app_controller_1.AppController, auth_controller_1.AuthController, items_controller_1.ItemsController],
+        providers: [db_service_1.DatabaseService],
     })
 ], AppModule);
 //# sourceMappingURL=app.module.js.map

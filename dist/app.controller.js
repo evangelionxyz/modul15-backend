@@ -11,18 +11,25 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.AppController = void 0;
 const common_1 = require("@nestjs/common");
+const db_service_1 = require("./db.service");
 let AppController = class AppController {
+    constructor(db) {
+        this.db = db;
+    }
     getRoot() {
         return {
             status: 'ok',
-            message: 'Running',
+            message: 'Backend Modul 15 berjalan dengan baik',
             environment: process.env.NODE_ENV ?? 'development',
             timestamp: new Date().toISOString(),
         };
     }
-    getHealth() {
+    async getHealth() {
+        const db = await this.db.checkHealth();
         return {
             status: 'ok',
+            database: db.status,
+            ...(db.error ? { dbError: db.error } : {}),
             uptime: Math.floor(process.uptime()),
             timestamp: new Date().toISOString(),
         };
@@ -39,9 +46,10 @@ __decorate([
     (0, common_1.Get)('health'),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", []),
-    __metadata("design:returntype", void 0)
+    __metadata("design:returntype", Promise)
 ], AppController.prototype, "getHealth", null);
 exports.AppController = AppController = __decorate([
-    (0, common_1.Controller)()
+    (0, common_1.Controller)(),
+    __metadata("design:paramtypes", [db_service_1.DatabaseService])
 ], AppController);
 //# sourceMappingURL=app.controller.js.map

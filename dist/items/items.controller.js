@@ -14,25 +14,32 @@ var __param = (this && this.__param) || function (paramIndex, decorator) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.ItemsController = void 0;
 const common_1 = require("@nestjs/common");
+const db_service_1 = require("../db.service");
 const items_dto_1 = require("./items.dto");
-let nextId = 4;
-const items = [
-    { id: 1, title: 'Cek konfigurasi CORS_ORIGIN dan PORT', createdAt: new Date().toISOString() },
-    { id: 2, title: 'Deploy backend NestJS ke Render', createdAt: new Date().toISOString() },
-    { id: 3, title: 'Deploy frontend Vite React ke Vercel', createdAt: new Date().toISOString() },
-];
 let ItemsController = class ItemsController {
-    findAll() {
-        return items;
+    constructor(db) {
+        this.db = db;
     }
-    create(dto) {
-        const newItem = {
-            id: nextId++,
-            title: dto.title.trim(),
-            createdAt: new Date().toISOString(),
+    async findAll() {
+        await this.db.ensureSeeded();
+        const rows = await this.db.item.findMany({
+            orderBy: { id: 'desc' },
+        });
+        return rows.map((row) => ({
+            id: row.id,
+            title: row.title,
+            createdAt: row.createdAt.toISOString(),
+        }));
+    }
+    async create(dto) {
+        const row = await this.db.item.create({
+            data: { title: dto.title.trim() },
+        });
+        return {
+            id: row.id,
+            title: row.title,
+            createdAt: row.createdAt.toISOString(),
         };
-        items.unshift(newItem);
-        return newItem;
     }
 };
 exports.ItemsController = ItemsController;
@@ -40,16 +47,17 @@ __decorate([
     (0, common_1.Get)(),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", []),
-    __metadata("design:returntype", Array)
+    __metadata("design:returntype", Promise)
 ], ItemsController.prototype, "findAll", null);
 __decorate([
     (0, common_1.Post)(),
     __param(0, (0, common_1.Body)()),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", [items_dto_1.CreateItemDto]),
-    __metadata("design:returntype", Object)
+    __metadata("design:returntype", Promise)
 ], ItemsController.prototype, "create", null);
 exports.ItemsController = ItemsController = __decorate([
-    (0, common_1.Controller)('items')
+    (0, common_1.Controller)('items'),
+    __metadata("design:paramtypes", [db_service_1.DatabaseService])
 ], ItemsController);
 //# sourceMappingURL=items.controller.js.map
