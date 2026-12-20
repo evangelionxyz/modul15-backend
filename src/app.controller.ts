@@ -6,7 +6,7 @@ export class AppController {
   getRoot() {
     return {
       status: 'ok',
-      message: 'Backend Modul 15 berjalan dengan baik',
+      message: 'Running',
       environment: process.env.NODE_ENV ?? 'development',
       timestamp: new Date().toISOString(),
     };
